@@ -27,11 +27,11 @@ export const PAGES: DocPage[] = [
   { slug: 'colors', title: 'Colors & tokens', group: 'Foundations', render: ColorsPage,
     summary: 'Porcelain is a set of CSS custom properties with light and dark values. Components only use these tokens, so the theme switches without re-rendering.' },
   { slug: 'typography', title: 'Typography', group: 'Foundations', render: TypographyPage,
-    summary: 'Inter for interface text, IBM Plex Mono for codes, IDs and meta. A small, fixed type scale.' },
+    summary: 'Inter for interface text, IBM Plex Mono for codes, IDs and meta. A small, fixed type scale, with size and weight tokens and utility classes.' },
   { slug: 'icons', title: 'Icons', group: 'Foundations', render: IconsPage,
     summary: 'Inline stroke icons drawn on a 24px grid with a 1.8px stroke and round caps. They follow currentColor.' },
   { slug: 'css-classes', title: 'CSS classes', group: 'Foundations', render: CssClassesPage,
-    summary: 'The classes behind the components are public too. Use them for markup that has no component yet: rows, key-value lists, chips, segmented controls, grid tables and panels.' },
+    summary: 'The classes behind the components are public too. Prefer the components (Chip, KeyValue, Table, SegmentedControl, Panel, IconTile…); the classes are for markup they don’t cover.' },
 
   // ---------- Buttons ----------
   { slug: 'button', title: 'Button', group: 'Buttons', imports: ['Button'],
@@ -129,6 +129,51 @@ export const PAGES: DocPage[] = [
       ['…rest', 'InputHTMLAttributes', '—', 'Passed to the <input type="checkbox">.'],
     ] }] },
 
+  { slug: 'segmented-control', title: 'SegmentedControl', group: 'Forms', imports: ['SegmentedControl'],
+    summary: 'A row of pill buttons with one selected. As tabs it filters a view; as a radio group it picks a form value.',
+    examples: [
+      { id: 'form/SegmentedTabs', title: 'Filter tabs with counts', description: '`countColor` flags a count that needs attention.' },
+      { id: 'form/SegmentedRadio', title: 'Radio group in a form', description: '`kind="radio"` with `labelledBy` pointing at the field label. `self-start` stops it stretching in a column.' },
+    ],
+    props: [
+      { name: 'SegmentedControl<T>', rows: [
+        ['value', 'T', '—', 'Required. The selected option.'],
+        ['onChange', '(value: T) => void', '—', 'Required.'],
+        ['options', 'SegmentOption<T>[]', '—', 'Required.'],
+        ['kind', "'tabs' | 'radio'", "'tabs'", 'tablist + tab, or radiogroup + radio.'],
+        ['label', 'string', '—', 'Accessible name.'],
+        ['labelledBy', 'string', '—', 'Id of a visible label instead.'],
+        ['className', 'string', '—', ''],
+      ] },
+      { name: 'SegmentOption<T>', rows: [
+        ['value', 'T', '—', 'Required.'], ['label', 'ReactNode', '—', 'Required.'],
+        ['count', 'ReactNode', '—', 'Small mono count after the label.'], ['countColor', 'string', '—', 'CSS color for the count.'],
+      ] },
+    ] },
+  { slug: 'code-input', title: 'DigitsInput & CodeInput', group: 'Forms', imports: ['DigitsInput', 'CodeInput'],
+    summary: 'Inputs for one-time codes. DigitsInput is a row of single-digit boxes that behaves like one field; CodeInput is one large monospace field for codes that don’t fit boxes.',
+    examples: [
+      { id: 'form/Digits', title: 'DigitsInput', description: 'Typing advances, paste and autofill fill every box, Backspace steps back. `onComplete` fires once all digits are in. Try 123456.' },
+      { id: 'form/CodeInputs', title: 'CodeInput', description: 'Spaced TOTP entry, and `compact` for longer recovery codes.' },
+    ],
+    props: [
+      { name: 'DigitsInput', rows: [
+        ['value', 'string', '—', 'Required. Digits only.'],
+        ['onChange', '(value: string) => void', '—', 'Required.'],
+        ['onComplete', '(value: string) => void', '—', 'Called when every box is filled.'],
+        ['length', 'number', '6', 'Boxes, split in two halves with a dash.'],
+        ['invalid', 'boolean', 'false', 'Red borders, aria-invalid.'],
+        ['autoFocus', 'boolean', 'false', 'Focuses the first empty box.'],
+        ['disabled', 'boolean', 'false', ''],
+        ['label', 'string', "'Authentication code'", 'Accessible name of the group.'],
+      ] },
+      { name: 'CodeInput', rows: [
+        ['invalid', 'boolean', 'false', 'Sets aria-invalid.'],
+        ['compact', 'boolean', 'false', 'Smaller type and tracking, for long alphanumeric codes.'],
+        ['…rest', 'InputHTMLAttributes', '—', 'Passed to the <input>. Spellcheck is off.'],
+      ] },
+    ] },
+
   // ---------- Feedback ----------
   { slug: 'alert', title: 'Alert', group: 'Feedback', imports: ['Alert', 'ErrorAlert', 'InlineError'],
     summary: 'Inline messages. Alert has four kinds; ErrorAlert formats a thrown value with the app’s errorMessage; InlineError is the quieter form for a single field or step.',
@@ -209,12 +254,42 @@ export const PAGES: DocPage[] = [
       ['onClose', '() => void', '—', 'Required.'],
       ['children', 'ReactNode', '—', 'Extra content above the password field.'],
     ] }] },
-  { slug: 'user-menu', title: 'UserMenu', group: 'Overlays', imports: ['UserMenu', 'MenuItem', 'MenuSeparator'],
-    summary: 'The avatar button and dropdown used in the top bar. It closes on outside click, Escape, or picking an item.',
-    examples: [{ id: 'overlay/Menu', title: 'User menu', description: 'Open it: the menu aligns to the right edge of the avatar.' }],
+  { slug: 'command-palette', title: 'CommandPalette', group: 'Overlays', imports: ['CommandPalette'],
+    summary: 'A ⌘K quick-jump dialog. Give it items with an href; it filters by label and sub text, moves with the arrow keys and follows the link on Enter through UIProvider’s link component.',
+    examples: [{ id: 'overlay/Palette', title: 'CommandPalette', description: 'Open it, type, use ↑ ↓ and Enter. Escape or a click outside closes it.' }],
+    props: [
+      { name: 'CommandPalette', rows: [
+        ['items', 'PaletteItem[]', '—', 'Required. Searched by label and sub.'],
+        ['onClose', '() => void', '—', 'Required. Also called after a result is picked.'],
+        ['loading', 'boolean', 'false', 'Shows "Loading…" instead of "No matches".'],
+        ['placeholder', 'string', "'Search…'", ''],
+        ['label', 'string', "'Search'", 'Accessible name of the dialog and input.'],
+        ['initialLimit', 'number', '12', 'Results shown before typing.'],
+        ['limit', 'number', '20', 'Results shown while searching.'],
+        ['empty', '(query: string) => ReactNode', '—', 'Replaces the "No matches" text.'],
+      ] },
+      { name: 'PaletteItem', rows: [['href', 'string', '—', 'Required.'], ['label', 'string', '—', 'Required.'], ['sub', 'string', '—', 'Muted text after the label.'], ['kind', 'string', '—', 'Right-hand tag, e.g. "User".']] },
+    ],
+    notes: <>Open it from <code>SidebarShell</code>’s <code>onSearch</code> and a ⌘K / Ctrl K key handler. Render it only while open: it focuses the input on mount.</> },
+  { slug: 'menu', title: 'Menu', group: 'Overlays', imports: ['Menu', 'MenuItem', 'MenuSeparator', 'MenuThemeSwitch', 'UserMenu', 'SidebarUserMenu'],
+    summary: 'Dropdown menus. UserMenu is the avatar menu for top bars, SidebarUserMenu the user block at the bottom of a sidebar that opens upwards, and Menu the base for any other trigger. All close on outside click, Escape or picking an item.',
+    examples: [
+      { id: 'overlay/Menu', title: 'UserMenu', description: 'Account links, sign out and a theme switch. Picking a theme keeps the menu open.' },
+      { id: 'overlay/SidebarMenu', title: 'SidebarUserMenu', description: 'Fills the sidebar footer and opens above itself, as wide as the sidebar. Pass it as SidebarShell’s `footer`.' },
+      { id: 'overlay/CustomMenu', title: 'Menu with your own trigger', description: 'The trigger must carry `aria-haspopup`: clicks on that element toggle the menu.' },
+    ],
     props: [
       { name: 'UserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Heading of the menu.'], ['email', 'ReactNode', '—', ''], ['label', 'string', "'Account menu'", 'Accessible name of the button.'], children] },
+      { name: 'SidebarUserMenu', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Muted line under the name, e.g. the email.'], ['label', 'string', "'Account menu'", ''], children] },
+      { name: 'Menu', rows: [
+        ['trigger', '(open: boolean) => ReactNode', '—', 'Required. Render the button; give it aria-haspopup and aria-expanded={open}.'],
+        ['header', 'ReactNode', '—', 'Top of the popover.'],
+        ['placement', "'bottom-end' | 'top-stretch'", "'bottom-end'", 'Below and right-aligned, or above and full width.'],
+        ['label', 'string', '—', 'Accessible name of the menu.'],
+        ['className', 'string', '—', ''], children,
+      ] },
       { name: 'MenuItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['onClick', '() => void', '—', ''], children] },
+      { name: 'MenuThemeSwitch', rows: [['label', 'string', "'Theme'", 'Row label and group name.']] },
     ] },
 
   // ---------- Display ----------
@@ -234,6 +309,32 @@ export const PAGES: DocPage[] = [
     summary: 'A status label. Five tones, optionally with a dot.',
     examples: [{ id: 'display/Pills', title: 'Tones' }],
     props: [{ name: 'Pill', rows: [['tone', "'ok' | 'admin' | 'off' | 'warn' | 'bad'", "'off'", ''], ['dot', 'boolean', 'false', 'Leading dot.'], children] }] },
+  { slug: 'chip', title: 'Chip', group: 'Display', imports: ['Chip', 'ChipList'],
+    summary: 'Small monospace tags for group names, scopes and IDs. A chip can link somewhere or be removable; ChipList wraps them and shows a fallback when empty.',
+    examples: [
+      { id: 'display/ChipsBasic', title: 'Chips' },
+      { id: 'display/ChipsInteractive', title: 'Links, remove buttons and empty', description: 'Remove every chip to see `empty`.' },
+    ],
+    props: [
+      { name: 'Chip', rows: [['href', 'string', '—', 'Renders a link.'], ['onRemove', '() => void', '—', 'Adds an × button.'], ['removeLabel', 'string', "'Remove'", 'Accessible name of the × button.'], ['className', 'string', '—', ''], children] },
+      { name: 'ChipList', rows: [['empty', 'ReactNode', '—', 'Shown (muted) when there are no children. Omit to render nothing.'], ['…rest', 'HTMLAttributes', '—', 'E.g. role="cell" inside a Table.'], children] },
+    ] },
+  { slug: 'icon-tile', title: 'IconTile', group: 'Display', imports: ['IconTile'],
+    summary: 'An icon on a tinted tile. Round tiles head confirmation cards, square ones problem cards, and small row tiles sit at the start of list rows.',
+    examples: [{ id: 'display/IconTiles', title: 'Shapes and tones' }],
+    props: [{ name: 'IconTile', rows: [
+      ['shape', "'round' | 'square' | 'row'", "'round'", '48px circle, 44px square, 32px square.'],
+      ['tone', "'accent' | 'ok' | 'warn' | 'bad' | 'neutral'", 'by shape', 'round → accent, square → warn, row → neutral.'],
+      ['className', 'string', '—', ''], ['children', 'ReactNode', '—', 'The icon (22, 20 or 16px).'],
+    ] }] },
+  { slug: 'text-bits', title: 'Text pieces', group: 'Display', imports: ['ContextPill', 'Eyebrow', 'TextDivider'],
+    summary: 'Small text pieces: a grey tag that says where the user is headed, an uppercase label over a group of controls, and a rule with text in the middle.',
+    examples: [{ id: 'display/TextBits', title: 'Text pieces' }],
+    props: [
+      { name: 'ContextPill', rows: [['className', 'string', '—', 'It aligns to the start; add self-auto to stretch with its parent.'], children] },
+      { name: 'Eyebrow', rows: [children] },
+      { name: 'TextDivider', rows: [children] },
+    ] },
   { slug: 'avatar', title: 'Avatar', group: 'Display', imports: ['Avatar', 'initials'],
     summary: 'Round initials. `initials()` derives two letters from a name, or from the email when there is no name.',
     examples: [
@@ -255,14 +356,53 @@ export const PAGES: DocPage[] = [
       ['caret', 'boolean', 'true', 'The blinking caret (static with reduced motion).'],
       ['label', 'string', 'name + TAG', 'Accessible name.'],
     ] }] },
-  { slug: 'theme', title: 'Theme', group: 'Display', imports: ['ThemeToggle', 'getTheme', 'applyTheme'],
+  { slug: 'theme', title: 'Theme', group: 'Display', imports: ['useTheme', 'ThemeToggle', 'MenuThemeSwitch', 'getTheme', 'applyTheme'],
     summary: 'System, light or dark. The choice is stored under the pv-theme key in localStorage and applied as data-theme on <html>.',
-    examples: [{ id: 'display/Theme', title: 'ThemeToggle and applyTheme' }],
+    examples: [{ id: 'display/Theme', title: 'useTheme and ThemeToggle', description: 'Every control reading useTheme stays in sync: change it here and the toggles follow.' }],
     props: [
+      { name: 'useTheme()', rows: [['returns', "[Theme, (t: Theme) => void]", '—', 'The stored choice and a setter that applies and stores it.']] },
       { name: 'ThemeToggle', rows: [['compact', 'boolean', 'false', '28px instead of 32px.']] },
-      { name: 'Functions', rows: [['getTheme()', "() => 'system' | 'light' | 'dark'", '—', 'Reads the stored choice.'], ['applyTheme(t)', '(t: Theme) => void', '—', 'Applies and stores it.']] },
+      { name: 'Functions', rows: [['getTheme()', "() => 'system' | 'light' | 'dark'", '—', 'Reads the stored choice.'], ['applyTheme(t)', '(t: Theme) => void', '—', 'Applies and stores it, and notifies every useTheme.']] },
     ],
-    notes: <>Call <code>applyTheme(getTheme())</code> before the first render to avoid a flash of the wrong theme.</> },
+    notes: <>The shells no longer show a theme button. Put <code>MenuThemeSwitch</code> in the user menu instead (see <a href="#/docs/menu">Menu</a>). Call <code>applyTheme(getTheme())</code> before the first render to avoid a flash of the wrong theme.</> },
+
+  // ---------- Lists & tables ----------
+  { slug: 'table', title: 'Table', group: 'Lists & tables', imports: ['Table', 'TableHead', 'TableRow', 'TableCell'],
+    summary: 'A data table built from CSS grid rows in a bordered frame that scrolls sideways on small screens. Set the columns once on the Table.',
+    examples: [{ id: 'data/TableBasic', title: 'Table', description: 'Any element with role="cell" works as a cell, e.g. a ChipList.' }],
+    props: [
+      { name: 'Table', rows: [['label', 'string', '—', 'Required. Accessible name.'], ['columns', 'string', '—', 'Required. A grid-template-columns value for every row.'], ['minWidth', 'number', '—', 'Below this the frame scrolls.'], ['className', 'string', '—', ''], children] },
+      { name: 'TableHead', rows: [['columns', 'ReactNode[]', '—', 'Required. One header per column; use an sr-only span for icon columns.'], ['style', 'CSSProperties', '—', '']] },
+      { name: 'TableRow', rows: [['dim', 'boolean', 'false', 'Greyed out (disabled users, expired invites).'], ['…rest', 'HTMLAttributes', '—', 'E.g. key, style.']] },
+      { name: 'TableCell', rows: [['…rest', 'HTMLAttributes', '—', 'A <span role="cell">.']] },
+    ] },
+  { slug: 'key-value', title: 'KeyValue & Panel', group: 'Lists & tables', imports: ['KeyValue', 'Panel', 'PanelRow'],
+    summary: 'Label/value rows. KeyValue lines up facts inside a Card; Panel is the tinted inset block for a few facts on sign-in style cards.',
+    examples: [
+      { id: 'data/KeyValueInline', title: 'Inline', description: 'Label left, value right. The default.' },
+      { id: 'data/KeyValueGrid', title: 'Grid', description: 'A fixed label column and a mono value, for IDs and URIs. Stacks on phones. `plain` drops the mono style.' },
+      { id: 'data/Panels', title: 'Panel', description: '`row` lays the panel out horizontally, e.g. for an account chip.' },
+    ],
+    props: [
+      { name: 'KeyValue', rows: [['label', 'ReactNode', '—', 'Required.'], ['layout', "'inline' | 'grid'", "'inline'", ''], ['plain', 'boolean', 'false', 'Grid only: no mono value style.'], ['…rest', 'HTMLAttributes', '—', 'E.g. style.'], children] },
+      { name: 'Panel', rows: [['row', 'boolean', 'false', 'Horizontal layout.'], ['…rest', 'HTMLAttributes', '—', '']] },
+      { name: 'PanelRow', rows: [['label', 'ReactNode', '—', 'Required. Muted, on the left.'], children] },
+    ] },
+  { slug: 'setting-row', title: 'SettingRow', group: 'Lists & tables', imports: ['SettingRow'],
+    summary: 'A setting with a title, a muted description and a control on the right. `danger` styles it for a danger-zone card.',
+    examples: [{ id: 'data/SettingRows', title: 'Settings and danger zone' }],
+    props: [{ name: 'SettingRow', rows: [['title', 'ReactNode', '—', 'Required.'], ['description', 'ReactNode', '—', ''], ['action', 'ReactNode', '—', 'A Switch or Button.'], ['danger', 'boolean', 'false', 'For Card danger.'], ['className', 'string', '—', '']] }] },
+  { slug: 'pick-list', title: 'PickList', group: 'Lists & tables', imports: ['PickList', 'PickItem'],
+    summary: 'A scrollable, bordered list of choices for dialogs like "Add member" or "Allow app". Disabled items show what is already picked.',
+    examples: [{ id: 'data/PickLists', title: 'PickList' }],
+    props: [
+      { name: 'PickList', rows: [children] },
+      { name: 'PickItem', rows: [['…rest', 'ButtonHTMLAttributes', '—', 'A <button type="button">.']] },
+    ] },
+  { slug: 'option-button', title: 'OptionButton', group: 'Lists & tables', imports: ['OptionButton'],
+    summary: 'A full-width bordered button for picking between alternatives, such as other sign-in or verification methods.',
+    examples: [{ id: 'data/OptionButtons', title: 'OptionButton' }],
+    props: [{ name: 'OptionButton', rows: [['…rest', 'ButtonHTMLAttributes', '—', 'A <button type="button">. Put a .sub span inside for muted text.']] }] },
 
   // ---------- Headers ----------
   { slug: 'page-header', title: 'PageHeader', group: 'View headers', imports: ['PageHeader'],
@@ -291,26 +431,26 @@ export const PAGES: DocPage[] = [
       { id: 'shells/Loaders', title: 'CardLoader', description: 'FullPageLoader is the same, without the card, for the whole page.', frame: 360 },
     ],
     props: [
-      { name: 'CenteredShell', rows: [['brand', 'ReactNode', '—', 'Required.'], ['tools', 'ReactNode', '<ThemeToggle compact />', 'Right of the brand. null hides it.'], ['top', 'ReactNode', '—', 'Between brand and content.'], ['footer', 'ReactNode', '—', 'Mono footer line.'], children] },
+      { name: 'CenteredShell', rows: [['brand', 'ReactNode', '—', 'Required.'], ['tools', 'ReactNode', '—', 'Right of the brand, e.g. <ThemeToggle compact />. Empty by default.'], ['top', 'ReactNode', '—', 'Between brand and content.'], ['footer', 'ReactNode', '—', 'Mono footer line.'], children] },
       { name: 'AuthCard', rows: [['wide', 'boolean', 'false', '408px instead of 392px.'], ['center', 'boolean', 'false', 'Centered content.'], ['className', 'string', '—', ''], children] },
       { name: 'FullPageLoader / CardLoader', rows: [['label', 'string', "'Loading…'", '']] },
     ] },
-  { slug: 'top-bar-shell', title: 'TopBarShell', group: 'App shells', imports: ['TopBarShell', 'TopBar', 'UserMenu', 'MenuItem', 'MenuSeparator'],
+  { slug: 'top-bar-shell', title: 'TopBarShell', group: 'App shells', imports: ['TopBarShell', 'TopBar', 'UserMenu', 'MenuItem', 'MenuSeparator', 'MenuThemeSwitch'],
     summary: 'A sticky top bar over a centered 760px column. For account-style pages with one main task.',
     examples: [{ id: 'shells/TopBarExample', title: 'TopBarShell', frame: 620 }],
     props: [
       { name: 'TopBarShell', rows: [['topBar', 'ReactNode', '—', 'Required. Usually <TopBar>.'], ['column', 'boolean', 'true', 'false leaves layout to the children.'], children] },
       { name: 'TopBar', rows: [['brand', 'ReactNode', '—', 'Required.'], ['children', 'ReactNode', '—', 'Right side.']] },
     ] },
-  { slug: 'sidebar-shell', title: 'SidebarShell', group: 'App shells', imports: ['SidebarShell', 'NavItem', 'NavLabel', 'SidebarUser'],
+  { slug: 'sidebar-shell', title: 'SidebarShell', group: 'App shells', imports: ['SidebarShell', 'NavItem', 'NavLabel', 'SidebarUserMenu'],
     summary: 'A left sidebar and a content column, for admin areas and tools. Under 900px the sidebar becomes a drawer behind a mobile bar: open the example in its own tab and narrow the window to see it.',
     examples: [{ id: 'shells/Sidebar', title: 'SidebarShell', frame: 640 }],
     props: [
       { name: 'SidebarShell', rows: [
         ['brand', 'ReactNode', '—', 'Required. Shown in the sidebar and the mobile bar.'],
         ['nav', 'ReactNode', '—', 'Required. NavItem and NavLabel elements.'],
-        ['footer', 'ReactNode', '—', 'Bottom of the sidebar, e.g. SidebarUser.'],
-        ['onSearch', '() => void', '—', 'Shows a search button.'],
+        ['footer', 'ReactNode', '—', 'Bottom of the sidebar, usually SidebarUserMenu (see Menu).'],
+        ['onSearch', '() => void', '—', 'Shows a search button. Open a CommandPalette from it.'],
         ['searchLabel', 'string', "'Search'", ''],
         ['searchHint', 'ReactNode', '⌘K / Ctrl K', ''],
         ['closeKey', 'unknown', '—', 'The drawer closes when this changes: pass the pathname.'],
@@ -318,7 +458,7 @@ export const PAGES: DocPage[] = [
         children,
       ] },
       { name: 'NavItem', rows: [['href', 'string', '—', 'A link when set, otherwise a button.'], ['icon', 'ReactNode', '—', ''], ['count', 'ReactNode', '—', 'Right-aligned mono count.'], ['active', 'boolean', 'false', 'aria-current="page".'], ['onClick', '() => void', '—', ''], children] },
-      { name: 'SidebarUser', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Mono line under the name.'], ['actions', 'ReactNode', '—', 'E.g. a ThemeToggle.']] },
+      { name: 'SidebarUser', rows: [['initials', 'string', '—', 'Required.'], ['name', 'ReactNode', '—', 'Required.'], ['meta', 'ReactNode', '—', 'Mono line under the name.'], ['actions', 'ReactNode', '—', 'Static footer block; prefer SidebarUserMenu.']] },
     ] },
   { slug: 'provider', title: 'UIProvider', group: 'App shells', imports: ['UIProvider', 'UILink', 'useUI'],
     summary: 'The root provider. It hands the kit your router’s link component and your error formatter, and hosts toasts.',
@@ -332,4 +472,4 @@ export const PAGES: DocPage[] = [
     ] },
 ];
 
-export const GROUP_ORDER = ['Overview', 'Foundations', 'Buttons', 'Forms', 'Feedback', 'Overlays', 'Display', 'View headers', 'App shells'];
+export const GROUP_ORDER = ['Overview', 'Foundations', 'Buttons', 'Forms', 'Feedback', 'Overlays', 'Display', 'Lists & tables', 'View headers', 'App shells'];

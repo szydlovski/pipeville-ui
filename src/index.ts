@@ -2,7 +2,7 @@
 // Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
 export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig } from './provider';
-export { getTheme, applyTheme, type Theme } from './theme';
+export { getTheme, applyTheme, useTheme, type Theme } from './theme';
 export * from './icons';
 
 // Buttons
@@ -15,11 +15,20 @@ export { Dialog, ConfirmDialog } from './components/Dialog';
 export { ToastProvider, useToast, type ToastFn, type ToastKind } from './components/Toast';
 export { Brand, ThemeToggle } from './components/Brand';
 export { Card, Pill, Avatar, initials, type PillTone } from './components/display';
+export {
+  Chip, ChipList, KeyValue, Panel, PanelRow, IconTile, TextDivider, Eyebrow, ContextPill, OptionButton, SettingRow, PickList, PickItem,
+  type IconTileTone,
+} from './components/primitives';
+export { Table, TableHead, TableRow, TableCell } from './components/Table';
+export { SegmentedControl, type SegmentOption } from './components/SegmentedControl';
+export { DigitsInput, CodeInput } from './components/CodeInput';
+export { CommandPalette, type PaletteItem } from './components/CommandPalette';
 
 // View headers
 export { PageHeader, PageTitle, CardHeader, SectionHeader } from './components/headers';
 
 // App shells
 export { CenteredShell, AuthCard, FullPageLoader, CardLoader } from './shells/CenteredShell';
-export { TopBarShell, TopBar, UserMenu, MenuItem, MenuSeparator } from './shells/TopBarShell';
-export { SidebarShell, NavItem, NavLabel, SidebarUser } from './shells/SidebarShell';
+export { Menu, MenuItem, MenuSeparator, MenuThemeSwitch } from './components/Menu';
+export { TopBarShell, TopBar, UserMenu } from './shells/TopBarShell';
+export { SidebarShell, NavItem, NavLabel, SidebarUser, SidebarUserMenu } from './shells/SidebarShell';

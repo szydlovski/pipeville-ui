@@ -1,24 +1,22 @@
 import type { ReactNode } from 'react';
-import { ThemeToggle } from '../components/Brand';
 import { Spinner } from '../components/feedback';
 import { cx } from '../provider';
 
 /** Centered single-column layout for sign-in style flows: brand on top, cards in the middle, a footer line. */
 export function CenteredShell({ brand, tools, top, footer, children }: {
   brand: ReactNode;
-  /** Right side of the brand row. Default: a compact theme toggle. Pass null to hide. */
+  /** Right side of the brand row (e.g. <ThemeToggle compact />). Empty by default. */
   tools?: ReactNode;
   /** Rendered between the brand row and the main column (e.g. a notice). */
   top?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
 }) {
-  const t = tools === undefined ? <ThemeToggle compact /> : tools;
   return (
     <div className="auth">
       <div className="centered-top">
         {brand}
-        {t && <span className="centered-tools">{t}</span>}
+        {tools && <span className="centered-tools">{tools}</span>}
       </div>
       {top}
       <main className="centered-main">{children}</main>

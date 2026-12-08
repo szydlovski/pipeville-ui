@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  Brand, ButtonLink, Empty, NavItem, NavLabel, PageHeader, SidebarShell, SidebarUser, ThemeToggle,
-  IApps, IGroups, IList, IPlus, IUser, IUsers,
+  Brand, ButtonLink, Empty, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, PageHeader, SidebarShell, SidebarUserMenu,
+  IApps, IGroups, IList, ILogout, IPlus, IUser, IUsers,
 } from '@pipeville/ui';
 
 const NAV = [
@@ -23,11 +23,16 @@ export default function Example() {
             <NavItem key={n.key} href={`#${n.key}`} icon={n.icon} count={n.count} active={page === n.key}
               onClick={() => setPage(n.key)}>{n.label}</NavItem>
           ))}
-          <NavLabel>You</NavLabel>
-          <NavItem icon={<IUser size={16} />} onClick={() => {}}>My account</NavItem>
         </>
       }
-      footer={<SidebarUser initials="ML" name="Maya Lindqvist" meta="admin · v0.1.0" actions={<ThemeToggle compact />} />}
+      footer={
+        <SidebarUserMenu initials="ML" name="Maya Lindqvist" meta="maya@pipeville.io">
+          <MenuItem href="#account" icon={<IUser size={15} />}>My account</MenuItem>
+          <MenuItem icon={<ILogout size={15} />} onClick={() => {}}>Sign out</MenuItem>
+          <MenuSeparator />
+          <MenuThemeSwitch />
+        </SidebarUserMenu>
+      }
       onSearch={() => alert('Open your command palette here')}
       closeKey={page}
     >

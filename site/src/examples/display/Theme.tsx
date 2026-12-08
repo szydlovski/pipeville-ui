@@ -1,18 +1,14 @@
-import { useState } from 'react';
-import { applyTheme, getTheme, ThemeToggle, type Theme } from '@pipeville/ui';
+import { SegmentedControl, ThemeToggle, useTheme, type Theme } from '@pipeville/ui';
 
 export default function Example() {
-  const [theme, setTheme] = useState<Theme>(getTheme);
-  const pick = (t: Theme) => { applyTheme(t); setTheme(t); };
+  const [theme, setTheme] = useTheme();
   return (
     <>
       <ThemeToggle />
       <ThemeToggle compact />
-      <div role="tablist" aria-label="Theme" className="seg">
-        {(['system', 'light', 'dark'] as Theme[]).map((t) => (
-          <button key={t} role="tab" type="button" aria-selected={theme === t} onClick={() => pick(t)}>{t}</button>
-        ))}
-      </div>
+      <SegmentedControl<Theme> label="Theme" value={theme} onChange={setTheme} options={[
+        { value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' },
+      ]} />
     </>
   );
 }

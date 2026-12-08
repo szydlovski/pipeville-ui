@@ -33,7 +33,7 @@
   },
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
-    "dev": "node scripts/copy-styles.mjs && tsc -p tsconfig.build.json --watch",
+    "dev": "node scripts/dev.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
     "site:dev": "vite --config site/vite.config.ts",

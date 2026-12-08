@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Avatar } from '../components/display';
-import { UILink } from '../provider';
+import { Menu } from '../components/Menu';
 
 /** Sticky top bar: brand on the left, anything on the right. */
 export function TopBar({ brand, children }: { brand: ReactNode; children?: ReactNode }) {
@@ -25,44 +25,21 @@ export function TopBarShell({ topBar, column = true, children }: { topBar: React
   );
 }
 
-const MenuCtx = createContext<() => void>(() => {});
-
-/** Avatar button that opens a dropdown menu. Closes on outside click, Escape or picking an item. */
+/** Avatar button that opens a dropdown menu (see Menu). */
 export function UserMenu({ initials, name, email, label = 'Account menu', children }: {
   initials: string; name?: ReactNode; email?: ReactNode; label?: string; children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
-  }, [open]);
   return (
-    <div className="menu" ref={ref}>
-      <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}>
-        <Avatar initials={initials} dark />
-      </button>
-      {open && (
-        <div className="menu-pop" role="menu">
-          {(name || email) && <div className="who"><b>{name}</b>{email}</div>}
-          <MenuCtx.Provider value={() => setOpen(false)}>{children}</MenuCtx.Provider>
-        </div>
+    <Menu
+      label={label}
+      header={(name || email) && <><b>{name}</b>{email}</>}
+      trigger={(open) => (
+        <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
+          <Avatar initials={initials} dark />
+        </button>
       )}
-    </div>
+    >
+      {children}
+    </Menu>
   );
 }
-
-/** Menu entry: a link when `href` is set, otherwise a button. */
-export function MenuItem({ href, icon, onClick, children }: { href?: string; icon?: ReactNode; onClick?: () => void; children: ReactNode }) {
-  const close = useContext(MenuCtx);
-  const handle = () => { close(); onClick?.(); };
-  return href
-    ? <UILink href={href} role="menuitem" onClick={handle}>{icon}{children}</UILink>
-    : <button type="button" role="menuitem" onClick={handle}>{icon}{children}</button>;
-}
-
-export const MenuSeparator = () => <div className="sep" />;

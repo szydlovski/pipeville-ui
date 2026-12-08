@@ -43,7 +43,7 @@ export function ColorsPage() {
   useThemeTick();
   return (
     <>
-      <p className="sb-p">Switch the theme with the toggle at the bottom of the sidebar: every value below is read live from the page. Dark values apply with <code>prefers-color-scheme: dark</code>, or when <code>data-theme="dark"</code> is set on the root.</p>
+      <p className="sb-p">Switch the theme from the menu at the bottom of the sidebar: every value below is read live from the page. Dark values apply with <code>prefers-color-scheme: dark</code>, or when <code>data-theme="dark"</code> is set on the root.</p>
       {COLOR_GROUPS.map((g) => (
         <section key={g.title} className="sb-section">
           <h2 className="sb-h2">{g.title}</h2>
@@ -123,6 +123,59 @@ export function TypographyPage() {
           ))}
         </div>
       </section>
+      <TypeTokensSection />
+    </>
+  );
+}
+
+const TYPE_TOKENS: [string, string, string][] = [
+  ['--text-2xs', 'text-2xs', 'Keyboard hints, tags'],
+  ['--text-xs', 'text-xs', 'Meta, captions, chips'],
+  ['--text-sm', 'text-sm', 'Secondary text, dense rows'],
+  ['--text-base', 'text-base', 'Body, inputs, buttons'],
+  ['--text-md', 'text-md', 'Emphasized names'],
+];
+
+const UTILITIES: [string, string][] = [
+  ['.medium / .semibold / .regular', 'Font weight 500 / 600 / 400 (--weight-medium, --weight-semibold).'],
+  ['.muted / .faint / .text / .warn-text', 'Text colour only. (.mut is muted and 13px.)'],
+  ['.mono', 'IBM Plex Mono.'],
+  ['.block / .min-0 / .grow / .trunc', 'display: block; min-width: 0; flex: 1; one-line ellipsis.'],
+  ['.hstack', 'A row of inline items, centered, 4px apart (a value and its copy button).'],
+  ['.stack', 'A flex column.'],
+  ['.self-start / .self-auto', 'align-self, e.g. to stop a control stretching in a column.'],
+  ['.sr-only / .nowrap', 'Visually hidden but announced; no wrapping.'],
+];
+
+export function TypeTokensSection() {
+  useThemeTick();
+  return (
+    <>
+      <section className="sb-section">
+        <h2 className="sb-h2">Size and weight tokens</h2>
+        <p className="sb-p">Every font size in the kit comes from these tokens. Each has a utility class of the same name, so markup doesn’t need inline styles.</p>
+        <div className="card">
+          {TYPE_TOKENS.map(([t, cls, use]) => (
+            <div key={t} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="mono faint text-xs" style={{ width: 120, flex: 'none' }}>{t}</span>
+              <span className="mono faint text-xs" style={{ width: 90, flex: 'none' }}>.{cls} · {token(t)}</span>
+              <span className={`grow trunc ${cls}`}>Two-step verification</span>
+              <span className="mut hide-sm">{use}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="sb-section">
+        <h2 className="sb-h2">Utility classes</h2>
+        <div className="card">
+          {UTILITIES.map(([cls, what]) => (
+            <div key={cls} className="row" style={{ alignItems: 'baseline', gap: 20 }}>
+              <span className="mono text-xs" style={{ width: 260, flex: 'none' }}>{cls}</span>
+              <span className="mut grow">{what}</span>
+            </div>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
@@ -154,12 +207,12 @@ export function IconsPage() {
 
 const CLASS_EXAMPLES = [
   { id: 'classes/Rows', title: 'Rows: .row, .row.lg, .row.foot', description: 'List rows inside a card. The first row after a header drops its border.' },
-  { id: 'classes/KeyValue', title: 'Key-value: .kv and .kv-grid', description: '.kv for short label/value pairs, .kv-grid for long mono values (collapses on phones).' },
-  { id: 'classes/Chips', title: 'Chips: .chip, .chips', description: 'Mono tags for group names, scopes and IDs.' },
-  { id: 'classes/Segmented', title: 'Segmented control: .seg', description: 'Use role="tablist" and aria-selected on the buttons.' },
-  { id: 'classes/Table', title: 'Grid tables: .table-wrap, .tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .tr. The wrapper scrolls sideways on small screens.' },
-  { id: 'classes/Panels', title: 'Panels and dividers: .panel, .or, .alt', description: 'Sunken boxes for context, an "or" divider, and option buttons.' },
-  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.status-on/.status-off, .dot, .row-icon, .round-icon, .square-icon, .context-pill, .eyebrow.' },
+  { id: 'classes/KeyValue', title: 'Key-value: .kv and .kv-grid', description: '.kv for short label/value pairs, .kv-grid for long mono values (collapses on phones). Component: KeyValue.' },
+  { id: 'classes/Chips', title: 'Chips: .chip, .chips', description: 'Mono tags for group names, scopes and IDs. Component: Chip, ChipList.' },
+  { id: 'classes/Segmented', title: 'Segmented control: .seg', description: 'Use role="tablist" and aria-selected on the buttons. Component: SegmentedControl.' },
+  { id: 'classes/Table', title: 'Grid tables: .table-wrap, .tr', description: 'Rows are CSS grids: set gridTemplateColumns on each .tr, or --cols once on the table. Component: Table.' },
+  { id: 'classes/Panels', title: 'Panels and dividers: .panel, .or, .alt', description: 'Sunken boxes for context, an "or" divider, and option buttons. Components: Panel, TextDivider, OptionButton.' },
+  { id: 'classes/Decorations', title: 'Status and icon tiles', description: '.dot, .tile (with .tile-round/.tile-square/.tile-row and a tone), .context-pill, .eyebrow. Components: Pill, IconTile, ContextPill, Eyebrow.' },
   { id: 'classes/Layout', title: 'Layout: .toolbar, .cols, .grid-2', description: '.cols holds a main and a side column that stack when narrow.' },
 ];
 

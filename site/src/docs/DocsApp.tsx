@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Brand, Empty, NavItem, NavLabel, SidebarShell, ThemeToggle, IApps, ISearch } from '@pipeville/ui';
-import { navigate, Link } from '../router';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Brand, CommandPalette, Empty, Menu, MenuItem, MenuSeparator, MenuThemeSwitch, NavItem, NavLabel, SidebarShell,
+  IApps, IChevronUpDown, IExternal, type PaletteItem,
+} from '@pipeville/ui';
+import { Link } from '../router';
 import { VIEWS } from '../views/registry';
 import { GROUP_ORDER, PAGES } from './pages';
 import { DocPageView } from './DocPage';
@@ -61,10 +64,16 @@ export function DocsApp({ path }: { path: string }) {
           </div>
         }
         footer={
-          <>
-            <div className="who"><div>@pipeville/ui</div><div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>v{VERSION} · MIT</div></div>
-            <ThemeToggle compact />
-          </>
+          <Menu className="side-user" placement="top-stretch" label="Site menu" trigger={(open) => (
+            <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open} aria-label="Site menu">
+              <span className="who"><span>@pipeville/ui</span><span className="side-user-meta mono">v{VERSION} · MIT</span></span>
+              <IChevronUpDown size={14} />
+            </button>
+          )}>
+            <MenuItem href="https://github.com/szydlovski/pipeville-ui" icon={<IExternal size={15} />}>GitHub</MenuItem>
+            <MenuSeparator />
+            <MenuThemeSwitch />
+          </Menu>
         }
       >
         <div className="sb-main">{body}</div>
@@ -84,47 +93,11 @@ function NotFound({ path }: { path: string }) {
   );
 }
 
-interface Hit { href: string; label: string; sub: string }
-
 /** ⌘K jump to any docs page or view. */
 function Palette({ onClose }: { onClose: () => void }) {
-  const [q, setQ] = useState('');
-  const [sel, setSel] = useState(0);
-  const input = useRef<HTMLInputElement>(null);
-  const all: Hit[] = useMemo(() => [
-    ...PAGES.map((p) => ({ href: `/docs/${p.slug}`, label: p.title, sub: p.group })),
-    ...VIEWS.map((v) => ({ href: `/views/${v.slug}`, label: v.title, sub: `View · ${v.shell}` })),
+  const items: PaletteItem[] = useMemo(() => [
+    ...PAGES.map((p) => ({ href: `/docs/${p.slug}`, label: p.title, kind: p.group })),
+    ...VIEWS.map((v) => ({ href: `/views/${v.slug}`, label: v.title, kind: `View · ${v.shell}` })),
   ], []);
-  const t = q.trim().toLowerCase();
-  const hits = (t ? all.filter((h) => h.label.toLowerCase().includes(t) || h.sub.toLowerCase().includes(t)) : all).slice(0, 14);
-  useEffect(() => { input.current?.focus(); }, []);
-  useEffect(() => { setSel(0); }, [q]);
-  const go = (h?: Hit) => { if (h) { onClose(); navigate(h.href); } };
-  return (
-    <div className="dialog-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="dialog wide" role="dialog" aria-modal="true" aria-label="Search the docs">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px', borderBottom: '1px solid var(--divider)' }}>
-          <ISearch size={16} style={{ color: 'var(--muted)' }} />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Jump to a component or view…" aria-label="Search"
-            style={{ flex: 1, border: 0, outline: 'none', background: 'transparent', font: 'inherit', fontSize: 15, color: 'var(--text)', height: 32 }}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') onClose();
-              else if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(hits.length - 1, s + 1)); }
-              else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
-              else if (e.key === 'Enter') go(hits[sel]);
-            }} />
-          <span className="mono faint" style={{ fontSize: 11 }}>esc</span>
-        </div>
-        <div className="palette-list" role="listbox" style={{ padding: 6 }}>
-          {hits.map((h, i) => (
-            <Link key={h.href} href={h.href} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onClick={onClose}>
-              <span className="grow trunc" style={{ fontWeight: 500 }}>{h.label}</span>
-              <span className="mono faint" style={{ fontSize: 11 }}>{h.sub}</span>
-            </Link>
-          ))}
-          {!hits.length && <div className="empty">No matches for <span className="mono">{q}</span></div>}
-        </div>
-      </div>
-    </div>
-  );
+  return <CommandPalette items={items} onClose={onClose} label="Search the docs" placeholder="Jump to a component or view…" initialLimit={14} limit={14} />;
 }

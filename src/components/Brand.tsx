@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { IMonitor, IMoon, ISun, Logo } from '../icons';
 import { UILink } from '../provider';
-import { applyTheme, getTheme, type Theme } from '../theme';
+import { useTheme, type Theme } from '../theme';
 
 /** The Pipeville wordmark: logo, name and an optional product tag ("id", "dash"…). */
 export function Brand({ name = 'Pipeville', tag, small, href, caret = true, label }: {
@@ -22,13 +21,13 @@ export function Brand({ name = 'Pipeville', tag, small, href, caret = true, labe
     : <div className={cls} aria-label={full}>{inner}</div>;
 }
 
-/** Cycles system → light → dark and remembers the choice (see theme.ts). */
+/** Standalone icon button that cycles system → light → dark and remembers the choice (see theme.ts). */
 export function ThemeToggle({ compact }: { compact?: boolean }) {
-  const [t, setT] = useState<Theme>(getTheme);
+  const [t, setTheme] = useTheme();
   const next: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
   const label = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' }[t];
   const Icon = t === 'light' ? ISun : t === 'dark' ? IMoon : IMonitor;
-  const cycle = () => { const n = next[t]; applyTheme(n); setT(n); };
+  const cycle = () => setTheme(next[t]);
   return (
     <button type="button" className="icon-btn" onClick={cycle} aria-label={`${label} (click to change)`} title={label} style={compact ? undefined : { width: 32, height: 32 }}>
       <Icon size={16} />

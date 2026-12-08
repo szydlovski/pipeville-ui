@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { IconButton } from '../components/Button';
 import { Avatar } from '../components/display';
-import { IMenu, ISearch, IX } from '../icons';
+import { Menu } from '../components/Menu';
+import { IChevronUpDown, IMenu, ISearch, IX } from '../icons';
 import { UILink } from '../provider';
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -78,5 +79,33 @@ export function SidebarUser({ initials, name, meta, actions }: { initials: strin
       </div>
       {actions}
     </>
+  );
+}
+
+/**
+ * Signed-in user block for the sidebar footer that opens a menu upwards (account links, sign out, MenuThemeSwitch…).
+ * Use it as the whole `footer` of SidebarShell.
+ */
+export function SidebarUserMenu({ initials, name, meta, label = 'Account menu', children }: {
+  initials: string; name: ReactNode; meta?: ReactNode; label?: string; children: ReactNode;
+}) {
+  return (
+    <Menu
+      className="side-user"
+      placement="top-stretch"
+      label={label}
+      trigger={(open) => (
+        <button type="button" className="side-user-btn" aria-haspopup="menu" aria-expanded={open} aria-label={label}>
+          <Avatar initials={initials} dark />
+          <span className="who">
+            <span className="trunc">{name}</span>
+            {meta && <span className="trunc side-user-meta">{meta}</span>}
+          </span>
+          <IChevronUpDown size={14} />
+        </button>
+      )}
+    >
+      {children}
+    </Menu>
   );
 }
