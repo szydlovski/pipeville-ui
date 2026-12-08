@@ -3,6 +3,15 @@
 The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
 headers, buttons and a basic React UI kit. Extracted from Pipeville ID.
 
+## Install
+
+```sh
+npm install @pipeville/ui
+```
+
+Needs React 18 or 19. The package ships ESM with extensionless relative imports, so use it through a
+bundler (e.g. Vite).
+
 ## Use it
 
 ```tsx
@@ -38,16 +47,3 @@ npm install
 npm run build     # dist/ (ESM + .d.ts) and dist/styles
 npm run dev       # rebuild on change (tsc --watch)
 ```
-
-The package ships ESM with extensionless relative imports, so it is meant to be consumed through a
-bundler (Vite).
-
-### Linking into an app locally
-
-```sh
-cd ../pipeville-id/web && npm install ../../pipeville-ui   # while developing the kit; normally: npm install @pipeville/ui
-```
-
-The link is a symlink, so the app's Vite config needs `resolve.dedupe: ['react', 'react-dom']`
-(one React instance) and `server.fs.allow` to include this folder (fonts in its `node_modules`).
-Run `npm run dev` here while working on the kit; the app picks up the rebuilt `dist/`.
