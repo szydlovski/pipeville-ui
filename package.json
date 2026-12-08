@@ -35,7 +35,10 @@
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "dev": "node scripts/copy-styles.mjs && tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc -p tsconfig.json",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "site:dev": "vite --config site/vite.config.ts",
+    "site:build": "tsc -p site/tsconfig.json --noEmit && vite build --config site/vite.config.ts",
+    "site:preview": "vite preview --config site/vite.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

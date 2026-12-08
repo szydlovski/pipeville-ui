@@ -3,6 +3,8 @@
 The Porcelain design system for Pipeville apps: design tokens (light + dark), app shells, view
 headers, buttons and a basic React UI kit. Extracted from Pipeville ID.
 
+**Docs and examples:** <https://szydlovski.github.io/pipeville-ui/>
+
 ## Install
 
 ```sh
@@ -47,3 +49,18 @@ npm install
 npm run build     # dist/ (ESM + .d.ts) and dist/styles
 npm run dev       # rebuild on change (tsc --watch)
 ```
+
+### Docs site
+
+`site/` is the landing page and component docs, published to GitHub Pages at
+<https://szydlovski.github.io/pipeville-ui/>. It builds against `src/` directly, so it always shows the current
+kit. Every example is a real module in `site/src/examples/` and the docs show its exact source; the full views in
+`site/src/views/` are pages from Pipeville ID rebuilt with mock data.
+
+```sh
+npm run site:dev      # http://localhost:5173
+npm run site:build    # site/dist
+```
+
+Pushing to `main` deploys it (`.github/workflows/pages.yml`). In the repository settings, set
+Pages → Source to "GitHub Actions" once.
