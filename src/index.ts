@@ -1,5 +1,5 @@
 // Pipeville UI: the Porcelain design system for Pipeville apps.
-// Styles: import 'pipeville-ui/fonts.css' and 'pipeville-ui/styles.css' once at the app root.
+// Styles: import '@pipeville/ui/fonts.css' and '@pipeville/ui/styles.css' once at the app root.
 
 export { UIProvider, UILink, useUI, defaultErrorMessage, cx, type LinkComponent, type UIConfig } from './provider';
 export { getTheme, applyTheme, type Theme } from './theme';

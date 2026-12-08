@@ -7,9 +7,9 @@ headers, buttons and a basic React UI kit. Extracted from Pipeville ID.
 
 ```tsx
 // main.tsx
-import 'pipeville-ui/fonts.css';   // Inter + IBM Plex Mono (optional if the app ships its own)
-import 'pipeville-ui/styles.css';  // tokens, base, components, shells
-import { applyTheme, getTheme } from 'pipeville-ui';
+import '@pipeville/ui/fonts.css';   // Inter + IBM Plex Mono (optional if the app ships its own)
+import '@pipeville/ui/styles.css';  // tokens, base, components, shells
+import { applyTheme, getTheme } from '@pipeville/ui';
 applyTheme(getTheme());
 
 // App.tsx: hand the kit your router's link and error formatter. Includes the toast host.
@@ -45,7 +45,7 @@ bundler (Vite).
 ### Linking into an app locally
 
 ```sh
-cd ../pipeville-id/web && npm install ../../pipeville-ui
+cd ../pipeville-id/web && npm install ../../pipeville-ui   # while developing the kit; normally: npm install @pipeville/ui
 ```
 
 The link is a symlink, so the app's Vite config needs `resolve.dedupe: ['react', 'react-dom']`
