@@ -4,7 +4,7 @@ export default function Example() {
   return (
     <>
       <AuthCard>
-        <CardHeader title="Check your email" subtitle={<>We sent a reset link to <b>maya@pipeville.net</b>.</>} />
+        <CardHeader title="Check your email" subtitle={<>We sent a reset link to <b>maya@pipeville.io</b>.</>} />
       </AuthCard>
       <AuthCard>
         <CardHeader

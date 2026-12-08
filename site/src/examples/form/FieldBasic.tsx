@@ -6,7 +6,7 @@ export default function Example() {
   return (
     <div style={{ width: 340, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <Field label="Name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-      <Field label="Email" type="email" placeholder="you@pipeville.net" />
+      <Field label="Email" type="email" placeholder="you@pipeville.io" />
     </div>
   );
 }

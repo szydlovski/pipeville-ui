@@ -11,7 +11,7 @@ export default function Example() {
       </div>
       <div className="field">
         <label className="lbl" htmlFor="uris">Redirect URIs</label>
-        <textarea id="uris" className="in mono" defaultValue={'https://dash.pipeville.net/callback\nhttp://localhost:5173/callback'} />
+        <textarea id="uris" className="in mono" defaultValue={'https://dash.pipeville.io/callback\nhttp://localhost:5173/callback'} />
         <span className="hint">One per line.</span>
       </div>
     </div>

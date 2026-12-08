@@ -4,7 +4,7 @@ import { AuthShell } from './_auth';
 
 /** Direct sign-in for the account and admin pages. Try any password except "porcelain" to see the error state. */
 export default function SignIn() {
-  const [email, setEmail] = useState('maya@pipeville.net');
+  const [email, setEmail] = useState('maya@pipeville.io');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [bad, setBad] = useState(false);

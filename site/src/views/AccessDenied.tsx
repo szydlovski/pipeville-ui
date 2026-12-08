@@ -11,7 +11,7 @@ export default function AccessDenied() {
           subtitle="You're signed in, but none of your groups are allowed to use this app. Ask an admin to add you to a group that can." />
         <div className="panel">
           <div className="panel-row"><span>App</span><span style={{ fontWeight: 500 }}>Grafana</span></div>
-          <div className="panel-row"><span>Signed in as</span><span className="trunc">priya@pipeville.net</span></div>
+          <div className="panel-row"><span>Signed in as</span><span className="trunc">priya@pipeville.io</span></div>
         </div>
         <div className="grid-2" style={{ gap: 8 }}>
           <Button variant="secondary">Back to Grafana</Button>

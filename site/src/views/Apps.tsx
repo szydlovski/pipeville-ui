@@ -7,7 +7,7 @@ import { appInitials, fmtAgo, hostOf } from './_lib';
 export default function Apps() {
   return (
     <AdminShell active="/admin/apps">
-      <PageHead title="Apps" description={<>OIDC clients that sign in through <span className="mono" style={{ fontSize: 13, color: 'var(--text)' }}>https://id.pipeville.net</span></>}
+      <PageHead title="Apps" description={<>OIDC clients that sign in through <span className="mono" style={{ fontSize: 13, color: 'var(--text)' }}>https://id.pipeville.io</span></>}
         actions={<ButtonLink size="sm" href="/admin/apps/new"><IPlus size={14} />Register app</ButtonLink>} />
       <div className="app-grid">
         {APPS.map((c) => {

@@ -9,7 +9,7 @@ export default function AppSignIn() {
   return (
     <AuthShell>
       <div className="auth-card">
-        <AppBanner name="Grafana" uri="https://grafana.pipeville.net" />
+        <AppBanner name="Grafana" uri="https://grafana.pipeville.io" />
         <h1 className="auth-title">Sign in</h1>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div className="panel" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>

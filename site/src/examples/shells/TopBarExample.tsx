@@ -6,9 +6,9 @@ import {
 export default function Example() {
   const topBar = (
     <TopBar brand={<Brand tag="id" href="/account" />}>
-      <span className="mut hide-sm">maya@pipeville.net</span>
+      <span className="mut hide-sm">maya@pipeville.io</span>
       <ThemeToggle />
-      <UserMenu initials="ML" name="Maya Lindqvist" email="maya@pipeville.net">
+      <UserMenu initials="ML" name="Maya Lindqvist" email="maya@pipeville.io">
         <MenuItem href="/account" icon={<IUser size={15} />}>Account</MenuItem>
         <MenuSeparator />
         <MenuItem icon={<ILogout size={15} />}>Sign out</MenuItem>
@@ -22,7 +22,7 @@ export default function Example() {
         <SectionHeader title="Profile" lg actions={<Button size="sm" disabled>Save</Button>} />
         <div className="card-body grid-2">
           <Field label="Name" defaultValue="Maya Lindqvist" inputClass="md" />
-          <Field label="Email" value="maya@pipeville.net" readOnly inputClass="md" />
+          <Field label="Email" value="maya@pipeville.io" readOnly inputClass="md" />
         </div>
       </Card>
     </TopBarShell>

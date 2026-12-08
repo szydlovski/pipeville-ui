@@ -6,7 +6,7 @@ type Method = 'totp' | 'email' | 'recovery';
 
 const intro: Record<Method, React.ReactNode> = {
   totp: <>Enter the 6-digit code from your authenticator app.</>,
-  email: <>We emailed a 6-digit code to <b>ma•••@pipeville.net</b>. It expires in 10 minutes.</>,
+  email: <>We emailed a 6-digit code to <b>ma•••@pipeville.io</b>. It expires in 10 minutes.</>,
   recovery: <>Enter one of the recovery codes you saved when you turned on two-step verification. Each works once.</>,
 };
 
@@ -59,7 +59,7 @@ export default function TwoFactor() {
               {m === 'totp' ? <IPhone size={18} style={{ color: 'var(--muted)' }} /> : m === 'email' ? <IMail size={18} style={{ color: 'var(--muted)' }} /> : <IKey size={18} style={{ color: 'var(--muted)' }} />}
               <span className="grow">
                 {m === 'totp' && 'Use your authenticator app'}
-                {m === 'email' && <>Email me a code <span className="sub">· ma•••@pipeville.net</span></>}
+                {m === 'email' && <>Email me a code <span className="sub">· ma•••@pipeville.io</span></>}
                 {m === 'recovery' && 'Use a recovery code'}
               </span>
               <IChevronRight size={14} style={{ color: 'var(--faint)' }} />

@@ -2,9 +2,9 @@ import { Pill } from '@pipeville/ui';
 
 const COLS = { gridTemplateColumns: 'minmax(200px, 2fr) 1fr 1fr' };
 const ROWS = [
-  { name: 'Maya Lindqvist', email: 'maya@pipeville.net', seen: '4 min ago', status: <Pill tone="admin">Admin</Pill> },
-  { name: 'Tomasz Wrona', email: 'tomasz@pipeville.net', seen: '2 h ago', status: <Pill tone="ok">Active</Pill> },
-  { name: 'Leo Martin', email: 'leo@pipeville.net', seen: '14 Nov', status: <Pill tone="off">Disabled</Pill>, dim: true },
+  { name: 'Maya Lindqvist', email: 'maya@pipeville.io', seen: '4 min ago', status: <Pill tone="admin">Admin</Pill> },
+  { name: 'Tomasz Wrona', email: 'tomasz@pipeville.io', seen: '2 h ago', status: <Pill tone="ok">Active</Pill> },
+  { name: 'Leo Martin', email: 'leo@pipeville.io', seen: '14 Nov', status: <Pill tone="off">Disabled</Pill>, dim: true },
 ];
 
 export default function Example() {

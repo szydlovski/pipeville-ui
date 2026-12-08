@@ -6,7 +6,7 @@ export default function Example() {
       <Field label="Medium (md)" inputClass="md" placeholder="38px" />
       <Field label="Small (sm)" inputClass="sm" placeholder="34px" />
       <Field label="Mono" inputClass="mono" defaultValue="pipeville-dash" />
-      <Field label="Read only" readOnly value="maya@pipeville.net" hint="Ask an admin to change your email." />
+      <Field label="Read only" readOnly value="maya@pipeville.io" hint="Ask an admin to change your email." />
       <Field label="Disabled" disabled value="Not editable" />
     </div>
   );

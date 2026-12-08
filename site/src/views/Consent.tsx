@@ -15,8 +15,8 @@ export default function Consent() {
   return (
     <AuthShell>
       <div className="auth-card">
-        <AppBanner name="Pipeville CMS" uri="https://cms.pipeville.net" />
-        <CardHeader title="Allow Pipeville CMS?" subtitle={<>Pipeville CMS is asking to use your Pipeville ID as <b>maya@pipeville.net</b>. It will be able to see:</>} />
+        <AppBanner name="Pipeville CMS" uri="https://cms.pipeville.io" />
+        <CardHeader title="Allow Pipeville CMS?" subtitle={<>Pipeville CMS is asking to use your Pipeville ID as <b>maya@pipeville.io</b>. It will be able to see:</>} />
         <div className="panel" style={{ gap: 10 }}>
           {SCOPES.map(([s, text]) => (
             <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

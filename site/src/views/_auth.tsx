@@ -5,7 +5,7 @@ import { appInitials, hostOf } from './_lib';
 /** Centered card layout shared by every Pipeville ID sign-in page. */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <CenteredShell brand={<Brand tag="id" />} footer={<>id.pipeville.net · v0.1.0</>}>
+    <CenteredShell brand={<Brand tag="id" />} footer={<>id.pipeville.io · v0.1.0</>}>
       {children}
     </CenteredShell>
   );
@@ -25,7 +25,7 @@ export function AppMark({ name, size = 40 }: { name: string; size?: number }) {
   return <span className="app-ini" style={{ width: size, height: size, borderRadius: size / 4 }}>{appInitials(name)}</span>;
 }
 
-/** "Sign in to continue to Grafana grafana.pipeville.net" */
+/** "Sign in to continue to Grafana grafana.pipeville.io" */
 export function AppBanner({ name, uri }: { name: string; uri: string }) {
   return (
     <div className="app-banner">
