@@ -1,0 +1,82 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { IconButton } from '../components/Button';
+import { Avatar } from '../components/display';
+import { IMenu, ISearch, IX } from '../icons';
+import { UILink } from '../provider';
+
+const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+
+/**
+ * App shell with a left sidebar (collapses to a drawer under 900px) and a main content column.
+ * `closeKey` closes the mobile drawer whenever it changes; pass the current pathname.
+ */
+export function SidebarShell({ brand, nav, footer, onSearch, searchLabel = 'Search', searchHint, closeKey, label = 'Main', children }: {
+  brand: ReactNode;
+  /** Sidebar navigation: NavItem / NavLabel elements. */
+  nav: ReactNode;
+  /** Bottom of the sidebar, e.g. <SidebarUser/>. */
+  footer?: ReactNode;
+  /** Shows a search button (sidebar + mobile bar) that calls this. */
+  onSearch?: () => void;
+  searchLabel?: string;
+  /** Keyboard hint on the search button. Default: ⌘K / Ctrl K. */
+  searchHint?: ReactNode;
+  closeKey?: unknown;
+  /** Accessible name of the sidebar <nav>. */
+  label?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [closeKey]);
+  const hint = searchHint === undefined ? (isMac() ? '⌘K' : 'Ctrl K') : searchHint;
+  return (
+    <div className="admin">
+      <div className="mobile-bar">
+        <IconButton label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><IMenu size={18} /></IconButton>
+        {brand}
+        {onSearch ? <IconButton label={searchLabel} onClick={onSearch}><ISearch size={16} /></IconButton> : <span style={{ width: 28 }} />}
+      </div>
+      {open && <div className="side-scrim" onClick={() => setOpen(false)} />}
+      <nav aria-label={label} className={`side${open ? ' open' : ''}`}>
+        <div className="side-head">
+          {brand}
+          {open && <IconButton label="Close navigation" onClick={() => setOpen(false)}><IX size={16} /></IconButton>}
+        </div>
+        {onSearch && (
+          <button type="button" className="side-search" onClick={onSearch}>
+            <ISearch size={14} /><span>{searchLabel}</span>{hint && <span className="mono" style={{ fontSize: 11 }}>{hint}</span>}
+          </button>
+        )}
+        <div className="navs">{nav}</div>
+        {footer && <div className="side-foot">{footer}</div>}
+      </nav>
+      <main className="main" id="main">{children}</main>
+    </div>
+  );
+}
+
+/** Sidebar entry: a link when `href` is set, otherwise a button. */
+export function NavItem({ href, icon, count, active, onClick, children }: {
+  href?: string; icon?: ReactNode; count?: ReactNode; active?: boolean; onClick?: () => void; children: ReactNode;
+}) {
+  const inner = <>{icon}{children}{count !== undefined && count !== null && <span className="n">{count}</span>}</>;
+  return href
+    ? <UILink className="nav" href={href} onClick={onClick} aria-current={active ? 'page' : undefined}>{inner}</UILink>
+    : <button type="button" className="nav" onClick={onClick}>{inner}</button>;
+}
+
+export const NavLabel = ({ children }: { children: ReactNode }) => <div className="nav-label">{children}</div>;
+
+/** Signed-in user block for the sidebar footer. */
+export function SidebarUser({ initials, name, meta, actions }: { initials: string; name: ReactNode; meta?: ReactNode; actions?: ReactNode }) {
+  return (
+    <>
+      <Avatar initials={initials} dark />
+      <div className="who">
+        <div className="trunc">{name}</div>
+        {meta && <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>{meta}</div>}
+      </div>
+      {actions}
+    </>
+  );
+}
